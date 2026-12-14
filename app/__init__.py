@@ -1,1 +1,1 @@
-"""Kinney Aviation shop application."""
+"""Nor Aviation Maintenance shop application."""

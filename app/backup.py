@@ -30,7 +30,8 @@ from app.models import (
     User,
 )
 
-FORMAT = "kinney-aviation-backup"
+FORMAT = "nor-aviation-backup"
+LEGACY_FORMATS = frozenset({FORMAT, "kinney-aviation-backup"})
 VERSION = 1
 _NOTE = 100_000
 
@@ -101,9 +102,9 @@ def restore_backup(db: Session, payload: dict, *, token: str | None, user_id: in
 
 def parse_backup(payload: object) -> dict:
     if not isinstance(payload, dict):
-        raise ValueError("This file is not a Kinney Aviation shop file.")
-    if payload.get("format") != FORMAT:
-        raise ValueError("This file is not a Kinney Aviation shop file.")
+        raise ValueError("This file is not a Nor Aviation shop file.")
+    if payload.get("format") not in LEGACY_FORMATS:
+        raise ValueError("This file is not a Nor Aviation shop file.")
     if payload.get("version") != VERSION:
         raise ValueError("This shop file version is not supported.")
     shop = _shop_in(_object(payload.get("shop"), "Shop profile"))

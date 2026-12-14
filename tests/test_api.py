@@ -13,7 +13,9 @@ def test_health_and_homepage(client):
     page = client.get("/")
     assert page.status_code == 200
     body = page.text
-    assert "Kinney Aviation" in body
+    assert "Nor Aviation Maintenance" in body
+    assert "Kinney Aviation" not in body
+    assert health.json()["app"] == "Nor Aviation Maintenance"
     assert "Records" in body
     assert "Billing" in body
     assert "Aircraft" in body
@@ -75,6 +77,10 @@ def test_seeded_fleet_billing_matches_the_work_orders(client):
 
     dashboard = client.get("/api/dashboard").json()
     assert dashboard["shop"]["mechanic_name"] == "Ron Kinney"
+    assert dashboard["shop"]["business_name"] == "Nor Aviation Maintenance"
+    assert dashboard["shop"]["phone"] == "602-951-4002"
+    assert dashboard["shop"]["email"] == "ronincos@gmail.com"
+    assert dashboard["shop"]["base_city"] == "Tucson to Phoenix"
     assert dashboard["open_work"] == 2
     assert dashboard["awaiting_parts"] == 1
     assert dashboard["unbilled_count"] == 1

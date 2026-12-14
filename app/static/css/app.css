@@ -1,20 +1,20 @@
 :root {
-  --navy: #0b1f3a;
-  --navy-mid: #163a5f;
+  --navy: #0c1730;
+  --navy-mid: #1a3a5c;
   --ink: #10263d;
   --sky: #5b9fc6;
   --sky-soft: #d5e7f2;
   --cloud: #e8f1f6;
   --paper: #f4f7fa;
   --white: #ffffff;
-  --brass: #c4a35a;
-  --brass-deep: #9a7b2f;
+  --brass: #c6a24a;
+  --brass-deep: #8d6b22;
   --steel: #4a6578;
   --muted: #5a7388;
-  --line: rgba(11, 31, 58, 0.12);
+  --line: rgba(12, 23, 48, 0.12);
   --danger: #8c2f2f;
   --ok: #1f6b45;
-  --shadow: 0 18px 50px rgba(11, 31, 58, 0.12);
+  --shadow: 0 18px 50px rgba(12, 23, 48, 0.12);
   --font: "Barlow", "Avenir Next", "Segoe UI", sans-serif;
   --display: "Syne", "Avenir Next", "Trebuchet MS", sans-serif;
   --radius: 4px;
@@ -65,17 +65,15 @@ img, svg { display: block; }
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: white;
+  display: block;
+  background: white;
+  border-radius: 6px;
+  padding: 0.2rem 0.25rem 0.05rem;
+  line-height: 0;
   text-decoration: none;
-  font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
 }
 
-.logo-mark { width: 1.7rem; height: 1.7rem; color: var(--brass); }
+.brand img { width: 100%; height: auto; }
 
 .rail-kicker {
   margin: -0.8rem 0 0;
@@ -539,7 +537,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
 body.is-presenting {
   background:
     radial-gradient(ellipse 80% 50% at 70% 0%, rgba(91, 159, 198, 0.28), transparent 55%),
-    linear-gradient(165deg, #1a4a6e 0%, #0b1f3a 48%, #071525 100%);
+    linear-gradient(165deg, #1a3a5c 0%, #0c1730 48%, #070e1c 100%);
 }
 body.is-presenting .rail,
 body.is-presenting .topbar,
@@ -576,7 +574,8 @@ body.is-presenting .btn-ghost-dark {
     padding: 0.55rem max(0.7rem, env(safe-area-inset-left));
   }
   .rail-kicker, .rail-foot { display: none; }
-  .brand { flex: 1 0 auto; }
+  .brand { flex: 0 1 8.75rem; }
+  .brand img { width: 8.75rem; }
   .rail-nav { flex-direction: row; flex-wrap: wrap; flex: 1 1 100%; justify-content: flex-start; gap: 0.15rem 0.7rem; }
   .rail-nav a {
     border-left: 0;
@@ -614,16 +613,23 @@ body.is-presenting .btn-ghost-dark {
 }
 
 .login-card {
-  width: min(26rem, 100%);
+  width: min(34rem, 100%);
   background: white;
-  padding: 1.6rem 1.4rem 1.3rem;
+  padding: 0 1.4rem 1.3rem;
   box-shadow: var(--shadow);
   display: grid;
   gap: 0.7rem;
+  overflow: hidden;
 }
 
-.login-card .logo-mark { width: 2rem; height: 2rem; }
-.login-card h1 { font-size: 2rem; }
+.login-card-art {
+  width: calc(100% + 2.8rem);
+  max-width: none;
+  height: auto;
+  margin: 0 -1.4rem 0.2rem;
+}
+
+.login-card h1 { font-size: 2rem; margin: 0; }
 .login-lead { margin: 0; color: var(--steel); }
 .login-note { margin: 0; color: var(--ok); font-weight: 600; }
 
