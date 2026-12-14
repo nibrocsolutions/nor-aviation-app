@@ -15,7 +15,7 @@ class Shop(Base):
     certificate_label: Mapped[str] = mapped_column(String(160))
     phone: Mapped[str] = mapped_column(String(40), default="")
     email: Mapped[str] = mapped_column(String(160), default="")
-    base_city: Mapped[str] = mapped_column(String(80), default="Arizona")
+    base_city: Mapped[str] = mapped_column(String(80), default="Tucson to Phoenix")
     default_labor_rate_cents: Mapped[int] = mapped_column(Integer, default=12500)
     default_travel_rate_cents: Mapped[int] = mapped_column(Integer, default=9500)
     payment_terms_days: Mapped[int] = mapped_column(Integer, default=15)

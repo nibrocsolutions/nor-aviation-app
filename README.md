@@ -1,6 +1,6 @@
-# Kinney Aviation
+# Nor Aviation Maintenance
 
-Shop application for **Kinney Aviation** — FAA Airframe & Powerplant maintenance with Arizona fly-to-you service. It extends the public site ([kinney-aviation](https://github.com/nibrocsolutions/kinney-aviation)) with the working tools behind the practice:
+Shop application for **Nor Aviation Maintenance** — mobile aircraft maintenance at fixed rates, serving Tucson to Phoenix. Ron Kinney, 602-951-4002, ronincos@gmail.com. The working tools:
 
 - **Records** — owners, aircraft, and maintenance work orders (discrepancy, corrective action, times, and sign-off)
 - **Billing** — invoices built from a work order’s labor, parts, and pilot-mechanic travel, then issued and paid
@@ -30,7 +30,7 @@ With the sample fleet, the first start creates two accounts unless you set diffe
 
 These sample passwords match the usernames. On startup, an existing `admin` or `ron` account that still has the previous sample password (`Kinney-Admin-2026` or `Kinney-Shop-2026`) is updated to `admin` or `ron`. Change both on the Admin page before anyone else can reach the app. Set `ADMIN_PASSWORD` and `SHOP_PASSWORD` to override them. With `SEED_DEMO=0` and no `ADMIN_PASSWORD`, the first start writes a random administrator password to `data/initial-admin-password.txt` inside the data volume.
 
-A sample Arizona fleet loads the first time the database is empty. To start with an empty shop, set `SEED_DEMO=0` before that first start.
+A sample fleet loads the first time the database is empty. To start with an empty shop, set `SEED_DEMO=0` before that first start. The git address in the commands above is the current repository. Rename that repository on GitHub when you are ready; the app does not depend on the repository name.
 
 ### Useful commands
 
@@ -124,12 +124,13 @@ pytest
 ## Notes
 
 - An administrator sees Briefing, Calendar, Records, Billing, Fleet, and Aircraft, plus Admin. A shop account sees those shop tabs without Admin. Making a shop account an administrator adds the Admin tab beside the others.
-- Export downloads `kinney-aviation-backup.json`: owners, aircraft, work orders, invoices, the calendar, the shop profile, and accounts. The file contains password hashes. Keep it private. Import replaces what is in the shop, and the person who imports stays signed in.
+- Export downloads `nor-aviation-backup.json`: owners, aircraft, work orders, invoices, the calendar, the shop profile, and accounts. The file contains password hashes. Keep it private. Import replaces what is in the shop, and the person who imports stays signed in. A file saved earlier as `kinney-aviation-backup` still imports.
 - Passwords are hashed. The session cookie is HTTP-only. Changing a password signs that person out.
 - Set `SESSION_SECURE=1` when a reverse proxy terminates HTTPS.
 - The sample administrator and shop passwords are for a private demo. Replace them before the app is reachable beyond the shop.
 - The aircraft maintenance record required by the FARs stays in the aircraft logbook. This application is the shop’s working copy.
-- The sample phone and `contact@kinneyaviation.example` are placeholders, same as the public site.
+- The shop profile starts as Ron Kinney, 602-951-4002, ronincos@gmail.com, mobile aircraft maintenance, Tucson to Phoenix. Change it under Shop profile on the Briefing page. An existing shop still named Kinney Aviation is updated to this profile on startup. A shop you already renamed is left as you saved it.
+- The Docker volume stays `kinney-data` and the database file stays `kinney.db`, so an existing shop comes back with the new name.
 - Labor defaults to $125.00 an hour and pilot-mechanic travel to $95.00 an hour. Change both in Shop profile. Tax is entered on a draft invoice when you need it.
 
 ## Project layout

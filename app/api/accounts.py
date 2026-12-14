@@ -191,7 +191,7 @@ def export_shop(db: Session = Depends(get_db)) -> Response:
         content=body,
         media_type="application/json",
         headers={
-            "Content-Disposition": 'attachment; filename="kinney-aviation-backup.json"',
+            "Content-Disposition": 'attachment; filename="nor-aviation-backup.json"',
             "Cache-Control": "no-store",
         },
     )

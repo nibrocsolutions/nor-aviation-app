@@ -134,6 +134,44 @@ def test_mutation_without_the_request_header_is_rejected(client):
     assert response.status_code == 403
 
 
+def test_a_sample_shop_named_kinney_aviation_takes_the_card(client):
+    from app.database import SessionLocal
+    from app.models import Shop
+    from app.seed import refresh_sample_shop
+
+    db = SessionLocal()
+    try:
+        shop = db.scalar(select(Shop).limit(1))
+        shop.business_name = "Kinney Aviation"
+        shop.phone = "(480) 555-0140"
+        shop.email = "contact@kinneyaviation.example"
+        shop.base_city = "Arizona"
+        shop.certificate_label = "FAA Airframe & Powerplant"
+        db.commit()
+        refresh_sample_shop(db)
+        db.commit()
+        db.refresh(shop)
+        assert shop.business_name == "Nor Aviation Maintenance"
+        assert shop.mechanic_name == "Ron Kinney"
+        assert shop.phone == "602-951-4002"
+        assert shop.email == "ronincos@gmail.com"
+        assert shop.base_city == "Tucson to Phoenix"
+        assert shop.certificate_label == "Mobile aircraft maintenance"
+        shop.business_name = "Custom Shop"
+        shop.phone = "555-0100"
+        db.commit()
+        refresh_sample_shop(db)
+        db.commit()
+        db.refresh(shop)
+        assert shop.business_name == "Custom Shop"
+        assert shop.phone == "555-0100"
+    finally:
+        db.close()
+
+    shop = client.get("/api/shop").json()
+    assert shop["business_name"] == "Custom Shop"
+
+
 def test_existing_sample_accounts_take_admin_and_ron(anon):
     from app.auth import hash_password
     from app.config import settings

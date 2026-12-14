@@ -1,8 +1,8 @@
 services:
-  kinney-aviation:
+  nor-aviation:
     build: .
-    image: kinney-aviation-app:latest
-    container_name: kinney-aviation
+    image: nor-aviation-app:latest
+    container_name: nor-aviation
     ports:
       - "8088:8088"
     volumes:

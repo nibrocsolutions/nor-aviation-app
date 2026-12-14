@@ -1,4 +1,4 @@
-"""First-run shop profile, sign-in accounts, and a demonstration Arizona fleet."""
+"""First-run shop profile, sign-in accounts, and a demonstration fleet."""
 
 import secrets
 from datetime import date
@@ -25,17 +25,35 @@ from app.models import (
 from app.numbers import next_number
 
 
+SHOP_NAME = "Nor Aviation Maintenance"
+SHOP_MECHANIC = "Ron Kinney"
+SHOP_CERTIFICATE = "Mobile aircraft maintenance"
+SHOP_PHONE = "602-951-4002"
+SHOP_EMAIL = "ronincos@gmail.com"
+SHOP_BASE = "Tucson to Phoenix"
+_SAMPLE_SHOP_NAME = "Kinney Aviation"
+
+
+def _apply_card(shop: Shop) -> None:
+    shop.business_name = SHOP_NAME
+    shop.mechanic_name = SHOP_MECHANIC
+    shop.certificate_label = SHOP_CERTIFICATE
+    shop.phone = SHOP_PHONE
+    shop.email = SHOP_EMAIL
+    shop.base_city = SHOP_BASE
+
+
 def ensure_shop(db: Session) -> Shop:
     shop = db.scalar(select(Shop).limit(1))
     if shop:
         return shop
     shop = Shop(
-        business_name="Kinney Aviation",
-        mechanic_name="Ron Kinney",
-        certificate_label="FAA Airframe & Powerplant",
-        phone="(480) 555-0140",
-        email="contact@kinneyaviation.example",
-        base_city="Arizona",
+        business_name=SHOP_NAME,
+        mechanic_name=SHOP_MECHANIC,
+        certificate_label=SHOP_CERTIFICATE,
+        phone=SHOP_PHONE,
+        email=SHOP_EMAIL,
+        base_city=SHOP_BASE,
         default_labor_rate_cents=12500,
         default_travel_rate_cents=9500,
         payment_terms_days=15,
@@ -44,6 +62,15 @@ def ensure_shop(db: Session) -> Shop:
     db.add(shop)
     db.flush()
     return shop
+
+
+def refresh_sample_shop(db: Session) -> None:
+    """Replace the published sample profile. A shop already renamed stays as saved."""
+    shop = db.scalar(select(Shop).limit(1))
+    if shop is None or shop.business_name != _SAMPLE_SHOP_NAME:
+        return
+    _apply_card(shop)
+    print("Nor Aviation: updated the sample shop profile", flush=True)
 
 
 def _password_for(explicit: str, demo_fallback: str, label: str) -> tuple[str, bool]:
@@ -83,7 +110,7 @@ def _upgrade_sample_password(db: Session, username: str, new_password: str) -> N
     if not any(verify_password(old, user.password_hash) for old in _PREVIOUS_SAMPLE_PASSWORDS):
         return
     user.password_hash = hash_password(new_password)
-    print(f"Kinney Aviation: updated the sample password for {username}", flush=True)
+    print(f"Nor Aviation: updated the sample password for {username}", flush=True)
 
 
 def ensure_users(db: Session) -> None:
@@ -104,7 +131,7 @@ def ensure_users(db: Session) -> None:
         path = settings.data_dir / "initial-admin-password.txt"
         path.write_text(password + "\n", encoding="utf-8")
         path.chmod(0o600)
-        print(f"Kinney Aviation: initial administrator password written to {path}", flush=True)
+        print(f"Nor Aviation: initial administrator password written to {path}", flush=True)
     if settings.seed_demo:
         shop_name = normalize_username(settings.shop_username)
         if shop_name == username:
@@ -126,6 +153,7 @@ def ensure_users(db: Session) -> None:
 
 def seed_database(db: Session) -> None:
     shop = ensure_shop(db)
+    refresh_sample_shop(db)
     if settings.seed_demo and db.scalar(select(func.count(Customer.id))) == 0:
         _load_demo(db, shop)
         shop.demo_seeded = True

@@ -17,9 +17,9 @@ def test_shop_and_anonymous_cannot_export_or_import(anon):
 def test_export_contains_the_shop_and_password_hashes(client):
     response = client.get("/api/admin/export")
     assert response.status_code == 200
-    assert "kinney-aviation-backup.json" in response.headers["content-disposition"]
+    assert "nor-aviation-backup.json" in response.headers["content-disposition"]
     body = response.json()
-    assert body["format"] == "kinney-aviation-backup"
+    assert body["format"] == "nor-aviation-backup"
     assert body["version"] == 1
     assert "N5183K" in {row["registration"] for row in body["aircraft"]}
     assert any(row["title"] == "Continue the annual at Flagstaff" for row in body["schedule"])
@@ -63,6 +63,17 @@ def test_import_replaces_the_shop_and_keeps_the_session(client):
     again = client.post("/api/admin/import", json=exported)
     assert again.status_code == 200
     assert client.get("/api/me").status_code == 200
+
+
+def test_a_kinney_aviation_backup_still_imports(client):
+    exported = client.get("/api/admin/export").json()
+    exported["format"] = "kinney-aviation-backup"
+    for owner in exported["customers"]:
+        if owner["name"] == "Elena Vasquez":
+            owner["name"] = "Legacy Import"
+    result = client.post("/api/admin/import", json=exported)
+    assert result.status_code == 200, result.text
+    assert "Legacy Import" in _names(client)
 
 
 def test_bad_import_leaves_the_shop_in_place(client):

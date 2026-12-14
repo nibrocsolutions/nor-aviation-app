@@ -15,6 +15,8 @@ const RECORD_STATUSES = {
   complete: "Complete",
 };
 
+const BRAND = "Nor Aviation";
+
 const INVOICE_STATUSES = {
   draft: "Draft",
   issued: "Issued",
@@ -226,7 +228,7 @@ function setHeader(title, eyebrow, actions = "") {
   document.getElementById("view-title").textContent = title;
   document.getElementById("eyebrow").textContent = eyebrow;
   document.getElementById("top-actions").innerHTML = actions;
-  document.title = `${title} · Kinney Aviation`;
+  document.title = `${title} · ${BRAND}`;
 }
 
 function setNav(name) {
@@ -240,13 +242,13 @@ function setNav(name) {
 
 function renderBanner() {
   const el = document.getElementById("banner");
-  if (!state.shop || !state.shop.demo_seeded || sessionStorage.getItem("kinney-hide-demo")) {
+  if (!state.shop || !state.shop.demo_seeded || sessionStorage.getItem("nor-hide-demo")) {
     el.hidden = true;
     el.innerHTML = "";
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<p>Sample fleet for Kinney Aviation. These owners and airplanes are demonstrations. Replace them with the live fleet.</p><button type="button" class="btn btn-ghost-dark" data-action="hide-demo">Dismiss</button>`;
+  el.innerHTML = `<p>Sample fleet for Nor Aviation Maintenance. These owners and airplanes are demonstrations. Replace them with the live fleet.</p><button type="button" class="btn btn-ghost-dark" data-action="hide-demo">Dismiss</button>`;
 }
 
 async function loadCore() {
@@ -425,12 +427,12 @@ function invoicesTable(rows) {
 
 function renderBriefing() {
   const dash = state.dashboard;
-  setHeader("Briefing", "Kinney Aviation", `<button type="button" class="btn btn-ghost-dark" data-action="edit-shop">Shop profile</button>`);
+  setHeader("Briefing", state.shop.business_name, `<button type="button" class="btn btn-ghost-dark" data-action="edit-shop">Shop profile</button>`);
   const annuals = dash.annuals.length
     ? `<div class="table-wrap"><table><tbody>${dash.annuals.map((item) => `
         <tr data-href="#present/aircraft/${item.aircraft_id}" tabindex="0">
           <td class="reg">${esc(item.registration)}</td>
-          <td>${esc(item.make)} ${esc(item.model)}<br><span class="muted">${esc(item.customer_name)} · ${esc(item.home_airport || "Arizona")}</span></td>
+          <td>${esc(item.make)} ${esc(item.model)}<br><span class="muted">${esc(item.customer_name)}${item.home_airport ? ` · ${esc(item.home_airport)}` : ""}</span></td>
           <td class="${dueClass(item.days_remaining)}">${esc(dueLabel(item.days_remaining))}<br><span class="muted">${prettyDate(item.annual_due)}</span></td>
         </tr>`).join("")}</tbody></table></div>`
     : `<p class="empty">No annuals inside the next ${60} days.</p>`;
@@ -442,7 +444,7 @@ function renderBriefing() {
       })))
     : `<p class="empty">Nothing is waiting on payment.</p>`;
   document.getElementById("view").innerHTML = `
-    <p class="lede" style="margin-bottom:1rem">Airframe, powerplant, and Arizona fly-to-you work, kept in one log. Billing reads the work order. The presentation is the same record, set for the owner.</p>
+    <p class="lede" style="margin-bottom:1rem">Here for all your aviation needs. Mobile maintenance at fixed rates, from Tucson to Phoenix. Billing reads the work order, and the briefing is that same record for the owner.</p>
     <section class="stats">
       <article class="stat"><span class="stat-label">Open work</span><strong class="stat-value">${esc(dash.open_work)}</strong><span class="stat-meta">${esc(dash.awaiting_parts)} awaiting parts</span></article>
       <article class="stat"><span class="stat-label">Receivables</span><strong class="stat-value">${money(dash.receivables_cents)}</strong><span class="stat-meta">Issued and partial</span></article>
@@ -467,9 +469,9 @@ function renderBriefing() {
       <section class="panel">
         <header class="panel-head"><h2>What this shop signs</h2></header>
         <ul class="practice-list">
-          <li><strong>Airframe.</strong> Structure, gear, flight controls, and the aircraft itself.</li>
-          <li><strong>Powerplant.</strong> Engines, propellers, and the systems that run them.</li>
-          <li><strong>Pilot-mechanic ferry.</strong> Fly to an Arizona field, do the work, and bring the airplane home.</li>
+          <li><strong>Mobile.</strong> Maintenance comes to the airplane.</li>
+          <li><strong>Fixed rates.</strong> Labor and travel are set before the work starts.</li>
+          <li><strong>Tucson to Phoenix.</strong> Serving the corridor between the two cities.</li>
         </ul>
       </section>
     </div>`;
@@ -683,7 +685,7 @@ function fleetBody() {
         <header class="panel-head"><h2>Owners</h2></header>
         ${owners.length ? `<div class="table-wrap"><table><tbody>${owners.map((customer) => `
           <tr>
-            <td><strong>${esc(customer.name)}</strong><br><span class="muted">${esc(customer.city || "Arizona")} · ${esc(customer.aircraft_count)} aircraft</span></td>
+            <td><strong>${esc(customer.name)}</strong><br><span class="muted">${customer.city ? `${esc(customer.city)} · ` : ""}${esc(customer.aircraft_count)} aircraft</span></td>
             <td><button type="button" class="btn btn-ghost-dark" data-action="edit-customer" data-id="${customer.id}">Edit</button></td>
           </tr>`).join("")}</tbody></table></div>` : `<p class="empty">No owners match.</p>`}
       </section>
@@ -766,7 +768,7 @@ function sheetHead(kicker) {
 
 function renderAircraftSheet(data) {
   const aircraft = data.aircraft;
-  document.title = `${aircraft.registration} briefing · Kinney Aviation`;
+  document.title = `${aircraft.registration} briefing · ${BRAND}`;
   const open = data.open_items.length
     ? data.open_items.map((item) => `
         <article class="discrepancy">
@@ -817,7 +819,7 @@ function renderAircraftSheet(data) {
 
 function renderRecordSheet(data) {
   const record = data.record;
-  document.title = `${record.number} work sheet · Kinney Aviation`;
+  document.title = `${record.number} work sheet · ${BRAND}`;
   document.getElementById("view").innerHTML = `
     <div class="present-toolbar no-print">
       <a class="btn btn-ghost-dark" href="#records/${record.id}">Back to work order</a>
@@ -858,7 +860,7 @@ function renderRecordSheet(data) {
 
 function renderInvoiceSheet(data) {
   const invoice = data.invoice;
-  document.title = `${invoice.number} · Kinney Aviation`;
+  document.title = `${invoice.number} · ${BRAND}`;
   const stamp = invoice.status === "paid"
     ? `<div class="stamp">PAID</div>`
     : invoice.status === "void"
@@ -958,7 +960,7 @@ function showLogin(note) {
   signedIn = false;
   state.user = null;
   if (leaving) resetToMainPage();
-  document.title = "Kinney Aviation";
+  document.title = "Nor Aviation Maintenance";
   document.body.classList.add("is-login");
   document.body.classList.remove("is-presenting");
   document.getElementById("app").hidden = true;
@@ -1110,7 +1112,7 @@ async function exportShop() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "kinney-aviation-backup.json";
+  link.download = "nor-aviation-backup.json";
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -1376,7 +1378,7 @@ function openShopModal() {
       ${field("Certificate", "certificate_label", shop.certificate_label, { required: true, wide: true })}
       ${field("Phone", "phone", shop.phone || "")}
       ${field("Email", "email", shop.email || "")}
-      ${field("Base", "base_city", shop.base_city || "", { wide: true })}
+      ${field("Service area", "base_city", shop.base_city || "", { wide: true })}
       ${field("Labor rate", "labor", (shop.default_labor_rate_cents / 100).toFixed(2), { required: true })}
       ${field("Travel rate", "travel", (shop.default_travel_rate_cents / 100).toFixed(2), { required: true })}
       ${field("Payment terms (days)", "payment_terms_days", shop.payment_terms_days, { type: "number", min: "0", required: true })}
@@ -1560,7 +1562,7 @@ document.addEventListener("click", (event) => {
     const id = actionEl.dataset.id;
     if (action === "close-modal") closeModal();
     else if (action === "hide-demo") {
-      sessionStorage.setItem("kinney-hide-demo", "1");
+      sessionStorage.setItem("nor-hide-demo", "1");
       renderBanner();
     } else if (action === "print") window.print();
     else if (action === "edit-shop") openShopModal();

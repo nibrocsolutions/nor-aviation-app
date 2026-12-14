@@ -19,6 +19,8 @@ def test_aircraft_briefing_downloads_as_pdf(client, anon):
     assert 'filename="N5183K-briefing.pdf"' in response.headers["content-disposition"]
     body = response.content
     assert body.startswith(b"%PDF")
+    assert b"Nor Aviation Maintenance" in body
+    assert b"Tucson to Phoenix" in body
     assert b"N5183K" in body
     assert b"Elena Vasquez" in body
     assert b"AIRCRAFT BRIEFING" in body

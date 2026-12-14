@@ -91,7 +91,7 @@ def lines_from_record(record, travel_rate_cents: int) -> list[LineSpec]:
     travel = quantize_hours(record.travel_hours or 0)
     if travel > 0:
         qty = quantize_qty(travel)
-        place = (record.location or "Arizona").strip() or "Arizona"
+        place = (record.location or "on site").strip() or "on site"
         lines.append(
             LineSpec(
                 "travel",
