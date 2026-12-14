@@ -14,8 +14,8 @@ Built to run as a Docker container on a Raspberry Pi or any Docker host, on port
 ## Quick start
 
 ```bash
-git clone https://github.com/nibrocsolutions/kinney-aviation-app.git
-cd kinney-aviation-app
+git clone https://github.com/nibrocsolutions/nor-aviation-app.git
+cd nor-aviation-app
 docker compose up -d --build
 ```
 
@@ -30,7 +30,7 @@ With the sample fleet, the first start creates two accounts unless you set diffe
 
 These sample passwords match the usernames. On startup, an existing `admin` or `ron` account that still has the previous sample password (`Kinney-Admin-2026` or `Kinney-Shop-2026`) is updated to `admin` or `ron`. Change both on the Admin page before anyone else can reach the app. Set `ADMIN_PASSWORD` and `SHOP_PASSWORD` to override them. With `SEED_DEMO=0` and no `ADMIN_PASSWORD`, the first start writes a random administrator password to `data/initial-admin-password.txt` inside the data volume.
 
-A sample fleet loads the first time the database is empty. To start with an empty shop, set `SEED_DEMO=0` before that first start. The git address in the commands above is the current repository. Rename that repository on GitHub when you are ready; the app does not depend on the repository name.
+A sample fleet loads the first time the database is empty. To start with an empty shop, set `SEED_DEMO=0` before that first start.
 
 ### Useful commands
 
